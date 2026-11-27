@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://boyfkrn67mftu"]
+
+[ext_resource type="Script" uid="uid://bil3wdlpklsn1" path="res://scripts/mothership.gd" id="1_nmebv"]
+[ext_resource type="Texture2D" uid="uid://dfudcjhdqvfe3" path="res://assets/kenney_space-shooter-remastered/PNG/ufoBlue.png" id="1_udbgr"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_uwrxv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rtn4g"]
+radius = 46.227695
+
+[node name="Mothership" type="CharacterBody2D" unique_id=1122161148]
+motion_mode = 1
+script = ExtResource("1_nmebv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1006175569]
+material = SubResource("CanvasItemMaterial_uwrxv")
+texture = ExtResource("1_udbgr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=57826063]
+shape = SubResource("CircleShape2D_rtn4g")
