@@ -7,6 +7,8 @@ extends CharacterBody2D
 @export var slow_radius := 80.0
 @export var arrive_distance := 6.0
 @export var select_radius := 40.0  # how close to the ship you must press
+@export var knockback := 40.0
+
 
 var target := Vector2.ZERO
 var has_target := false
@@ -47,10 +49,23 @@ func _physics_process(delta):
 			if abs(diff) < 0.1:
 				var speed = max_speed * clamp(dist / slow_radius, 0.0, 1.0)
 				desired_velocity = Vector2.RIGHT.rotated(rotation) * speed
-	velocity = velocity.move_toward(desired_velocity, acceleration * delta)
-	move_and_slide()
+				velocity = velocity.move_toward(desired_velocity, acceleration * delta)
+				move_and_slide()
+	
+	for i in  get_slide_collision_count():
+		var c = get_slide_collision(i)
+		var other = c.get_collider()
+		if other is Asteroid:
+			var n = c.get_normal()
+			velocity = n * knockback * other.push # shoved back
+			has_target = false # orders cancelled
+			other.bump(-n)
+			break
+			
 	if dragging:
 		queue_redraw()
+		
+	
 
 func _draw():
 	if dragging:

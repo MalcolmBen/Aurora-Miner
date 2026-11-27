@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bl47rf6yfa3e1"]
+
+[ext_resource type="Script" uid="uid://vsg8h3biylky" path="res://scripts/asteroid.gd" id="1_6mo6b"]
+[ext_resource type="Texture2D" uid="uid://bak1l3mlk1r6l" path="res://assets/kenney_space-shooter-remastered/Vector/sheet.svg" id="2_t4se3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n2xbr"]
+radius = 37.136154
+
+[node name="Asteroid" type="CharacterBody2D" unique_id=73346898]
+motion_mode = 1
+script = ExtResource("1_6mo6b")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1487129904]
+position = Vector2(570, 384.99997)
+scale = Vector2(2.477528, 2.378049)
+texture = ExtResource("2_t4se3")
+region_enabled = true
+region_rect = Rect2(769, 102, 89, 82)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1837149153]
+position = Vector2(566, 385)
+scale = Vector2(2.477528, 2.378049)
+shape = SubResource("CircleShape2D_n2xbr")

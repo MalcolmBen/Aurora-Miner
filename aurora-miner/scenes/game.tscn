@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://boyfkrn67mftu" path="res://scenes/mothership.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://dxc2jll7ouekf" path="res://scripts/main_camera.gd" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://cv7u136dewlvg" path="res://scripts/asteroid_spawner.gd" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://bl47rf6yfa3e1" path="res://scenes/asteroid.tscn" id="4_lbhrr"]
 
 [node name="Game" type="Node2D" unique_id=219732740]
 
@@ -10,3 +12,7 @@ position = Vector2(310, 223)
 
 [node name="Main-Camera" type="Camera2D" parent="Mothership" unique_id=196531149]
 script = ExtResource("2_yqjtg")
+
+[node name="AsteroidSpawner" type="Node2D" parent="." unique_id=413252596]
+script = ExtResource("3_lnu2h")
+asteroid_scene = ExtResource("4_lbhrr")
